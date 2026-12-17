@@ -1,0 +1,5 @@
+# استنساخ الصوت (اختياري) - ~2.5GB
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2,<3
+torchaudio>=2.2,<3
+coqui-tts>=0.25.1

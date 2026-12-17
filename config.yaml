@@ -1,0 +1,124 @@
+# ============================================================================
+#  AI Podcast Studio - إعدادات المشروع
+#  عدّل القيم اللي تحت. سيب أي مفتاح فاضي لو مش عايزه - المشروع بيشتغل من غيره.
+# ============================================================================
+
+episode:
+  language: ar-EG
+  target_minutes: 4          # مدة الحلقة التقريبية
+  sections: 4                # مقدمة + فقرات + خاتمة
+  strict_facts: true         # يشيل أي جملة فيها رقم أو اسم مش موجود في المصادر
+
+output:
+  workdir: output            # مجلد الحلقات
+  resolution: 1920x1080
+  fps: 30
+  keep_temp: true            # يسيب ملفات المراحل (صوت/صور/سكريبت) للمراجعة
+
+# ---------------------------------------------------------------------------
+# كتابة السكريبت: Ollama محلي (مجاني تمامًا) أو مفتاح مجاني من Groq/Gemini
+# ---------------------------------------------------------------------------
+llm:
+  provider: auto             # auto | ollama | groq | gemini | openai | pollinations | offline
+  ollama_host: http://127.0.0.1:11434
+  ollama_model: qwen2.5:7b-instruct
+  groq_model: llama-3.3-70b-versatile
+  gemini_model: gemini-2.0-flash
+  openai_model: gpt-4o-mini
+  openai_base: https://api.openai.com/v1
+  temperature: 0.7
+  max_tokens: 3000
+  timeout: 180
+  api_keys:
+    groq: ""                 # https://console.groq.com/keys  (طبقة مجانية)
+    gemini: ""               # https://aistudio.google.com/apikey  (طبقة مجانية)
+    openai: ""
+    pollinations: ""         # اختياري
+
+# ---------------------------------------------------------------------------
+# البحث: ويكيبيديا مجانًا بدون أي مفتاح
+# ---------------------------------------------------------------------------
+research:
+  provider: auto             # auto | wikipedia | none
+  wikipedia_langs: [ar, en]
+  max_pages: 4
+  chars_per_page: 3500
+
+# ---------------------------------------------------------------------------
+# الصوت
+# ---------------------------------------------------------------------------
+voice:
+  engine: edge               # edge (مجاني فوري) | xtts (استنساخ صوتك) | piper (أوفلاين)
+  edge_voice: ar-EG-ShakirNeural   # ar-EG-SalmaNeural للصوت النسائي
+  edge_rate: "+0%"
+  edge_pitch: "+0Hz"
+  edge_retries: 4
+  clone:
+    sample_path: samples/my_voice.wav   # عينة صوتك: wav أو mp3، من 30 ثانية لـ 3 دقايق
+    xtts_model: tts_models/multilingual/multi-dataset/xtts_v2
+    device: cpu
+    speed: 1.0
+    split_sentences: true
+  piper:
+    exe: piper
+    model: ""
+    speaker: ""
+
+# ---------------------------------------------------------------------------
+# الصور والمشاهد: Openverse مجاني بدون مفتاح
+# ---------------------------------------------------------------------------
+visuals:
+  provider: auto             # auto | openverse | pexels | local | generated
+  pexels_key: ""             # اختياري: https://www.pexels.com/api/ (مجاني)
+  local_dir: ""              # مجلد فيه صور/فيديوهات بتاعتك
+  images_per_section: 3
+  min_seconds_per_image: 2.5
+  kenburns: true             # زوم وحركة بطيئة على كل صورة
+  transition: fade           # fade | wipeleft | slideup | smoothleft ...
+  transition_seconds: 0.7
+  generated_palette: ["0x0f2027", "0x203a43", "0x2c5364", "0x1a1a2e"]
+  credits_card: true
+
+# ---------------------------------------------------------------------------
+# الترجمة العربية المحروقة على الفيديو
+# ---------------------------------------------------------------------------
+subtitles:
+  enabled: true
+  font_file: assets/fonts/Cairo-Variable.ttf
+  font_name: Cairo
+  font_size: 54
+  max_chars_per_line: 34
+  max_lines: 2
+  margin_v: 90
+  primary_color: "&H00FFFFFF"
+  outline_color: "&H00141414"
+  heading_color: "&H002A8CFF"
+  heading_size: 62
+  bold: true
+
+# ---------------------------------------------------------------------------
+# الموسيقى: مولّدة برمجيًا مجانًا، أو حط ملفاتك في مجلد
+# ---------------------------------------------------------------------------
+music:
+  enabled: true
+  path: ""                   # مجلد موسيقى بتاعتك (mp3/wav) - سيبها فاضية للمولّدة
+  gain_db: -22
+  duck: true                 # الموسيقى توطى لوحدها وقت الكلام
+  fade_seconds: 3
+
+# ---------------------------------------------------------------------------
+# الوش / lip-sync (اختياري - محتاج خطوة تنزيل مرة واحدة)
+# ---------------------------------------------------------------------------
+face:
+  mode: none                 # none | wav2lip
+  base_video: ""             # فيديو أو صورة وشك
+  layout: pip                # pip: مربع صغير فوق الخلفية | full: الوش كامل الشاشة
+  wav2lip_dir: tools/Wav2Lip
+  checkpoint: tools/Wav2Lip/checkpoints/wav2lip_gan.pth
+  pads: "0 10 0 0"
+  resize_factor: 1
+  wav2lip_batch_size: 32
+
+branding:
+  title: ""                  # لو كتبت عنوان هنا، ممكن تشغل من غيره
+  channel: ""                # اسم القناة - بيظهر في الـ credits

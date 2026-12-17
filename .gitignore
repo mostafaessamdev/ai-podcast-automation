@@ -1,0 +1,34 @@
+# ===== خصوصية: ممنوع يترفع أي حاجة فيها وش مصطفى أو صوته =====
+samples/
+output/
+demo/
+downloads/
+*.wav
+*.mp3
+*.ogg
+*.m4a
+*.flac
+*.mp4
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+!assets/fonts/*.ttf
+
+# بيانات تشغيل
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+config.local.yaml
+tools/Wav2Lip/
+*.pth
+*.onnx
+*.part
+logs/
+*.log
